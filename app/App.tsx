@@ -23,10 +23,15 @@ export default function App() {
       } else {
         setProductName('Product not found in database yet');
       }
-    } catch {
-      setProductName('Could not look up product');
+    } catch (err) {
+      if (err instanceof Error && err.message === 'API_UNREACHABLE') {
+        setProductName('Cannot reach API — check server + Wi-Fi');
+      } else {
+        setProductName('Could not look up product');
+      }
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   }
   if (!permission) {
     return (
