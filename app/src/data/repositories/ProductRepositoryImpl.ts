@@ -5,7 +5,7 @@ import { API_BASE_URL } from '../api/apiClient';
 export class ProductRepositoryImpl implements ProductRepository {
   async getByBarcode(barcode: string): Promise<Product | null> {
     const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 5000);
+    const timeoutId = setTimeout(() => controller.abort(), 60000);
     try {
       const response = await fetch(`${API_BASE_URL}/products/${barcode}`, {
         signal: controller.signal,
