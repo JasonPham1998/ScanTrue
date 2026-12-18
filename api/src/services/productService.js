@@ -5,4 +5,14 @@ async function getByBarcode(barcode) {
   return product;
 }
 
-module.exports = { getByBarcode };
+async function getSummaryByBarcode(barcode) {
+  const product = await productRepository.findByBarcode(barcode);
+  if (!product) {
+    return { product: null, summary: null };
+  }
+
+  const summary = await productRepository.findSummaryByBarcode(barcode);
+  return { product, summary };
+}
+
+module.exports = { getByBarcode, getSummaryByBarcode };
